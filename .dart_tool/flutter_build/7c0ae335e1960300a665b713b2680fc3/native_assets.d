@@ -1,0 +1,1 @@
+ /Users/charlesfreidenreich/Desktop/Developer/noticeboard/.dart_tool/flutter_build/7c0ae335e1960300a665b713b2680fc3/native_assets.yaml: 

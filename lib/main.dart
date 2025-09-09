@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
+import 'firebase_options.dart';
 import 'screens/home_screen.dart';
 import 'services/firestore_service.dart';
-import 'models/post.dart';
+import 'services/public_posts_service.dart';
+import 'services/incidents_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const NoticeboardApp());
 }
 
@@ -19,9 +23,11 @@ class NoticeboardApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => FirestoreService()),
+        ChangeNotifierProvider(create: (_) => PublicPostsService()),
+        ChangeNotifierProvider(create: (_) => IncidentsService()),
       ],
       child: MaterialApp(
-        title: 'Noticeboard',
+        title: 'प्रोटेस्ट समन्वय',
         theme: ThemeData(
           primarySwatch: Colors.blue,
           useMaterial3: true,

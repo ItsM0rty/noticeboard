@@ -86,6 +86,27 @@ class PostCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               
+              // Show location if available
+              if (post.location != null && post.location!.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4.0),
+                  child: Row(
+                    children: [
+                      Icon(Icons.location_on, size: 16, color: Colors.orange[300]),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          post.location!,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Colors.orange[300],
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              
               Text(
                 post.content,
                 style: Theme.of(context).textTheme.bodyMedium,
@@ -235,14 +256,18 @@ class PostCard extends StatelessWidget {
 
   Color _getCategoryColor(String category) {
     switch (category.toLowerCase()) {
-      case 'alerts':
+      case 'emergency':
         return Colors.red;
+      case 'location':
+        return Colors.orange;
       case 'medical':
         return Colors.green;
-      case 'legal':
+      case 'legal aid':
         return Colors.blue;
-      case 'logistics':
-        return Colors.orange;
+      case 'resources':
+        return Colors.purple;
+      case 'updates':
+        return Colors.teal;
       default:
         return Colors.grey;
     }

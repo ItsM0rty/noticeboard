@@ -1,18 +1,18 @@
-# Firebase Setup Instructions
+# Firebase Setup Instructions for Protest Coordination App
 
 ## 1. Create Firebase Project
 
 1. Go to [Firebase Console](https://console.firebase.google.com)
 2. Click "Create a project"
-3. Enter project name: "noticeboard-app"
-4. Enable Google Analytics (optional)
+3. Enter project name: "protest-coordination-nepal"
+4. **Disable Google Analytics** (for privacy and efficiency)
 5. Click "Create project"
 
 ## 2. Add Android App
 
 1. In your Firebase project, click "Add app" → Android
 2. Enter package name: `com.example.noticeboard_app`
-3. Enter app nickname: "Noticeboard App"
+3. Enter app nickname: "Protest Coordination Nepal"
 4. Click "Register app"
 5. Download `google-services.json`
 6. Place the file in `android/app/google-services.json`
@@ -25,11 +25,11 @@
 4. Select a location close to your users
 5. Click "Done"
 
-## 4. Set up Authentication (Optional for MVP)
+## 4. Set up Authentication (Skip for Now)
 
-1. Go to "Authentication" → "Sign-in method"
-2. Enable "Email/Password" if you want user authentication
-3. For MVP, you can skip this and use anonymous posting
+1. **Skip Authentication for now** - Anonymous posting is safer for protest coordination
+2. This reduces complexity and potential security risks
+3. Can be added later if needed
 
 ## 5. Configure Security Rules
 
@@ -39,10 +39,9 @@ In Firestore Database → Rules, replace with:
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow read access to all posts
+    // Allow read/write access to all posts (for anonymous posting)
     match /posts/{document} {
-      allow read: if true;
-      allow write: if request.auth != null; // Only authenticated users can write
+      allow read, write: if true; // Anonymous access for protest coordination
     }
   }
 }

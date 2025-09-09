@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "243415061290",
+    "project_id": "noticeboard-e1eff",
+    "storage_bucket": "noticeboard-e1eff.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:243415061290:android:788adeef6461f66fc6c453",
+        "android_client_info": {
+          "package_name": "com.example.noticeboard"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFkDGB91HyWw3LGGc00fPuBcerpxlYvvI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

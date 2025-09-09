@@ -1,14 +1,16 @@
-# Noticeboard App
+# Protest Coordination App
 
-A lightweight, text-first noticeboard app for sharing verified information with group chat capabilities.
+A hyper-efficient, bare-bones mobile app for coordinating protests and emergency responses in Nepal. Built for maximum efficiency and minimal data usage during critical situations.
 
 ## Features
 
-- **Noticeboard**: Central hub for verified posts from admins, NGOs, and unions
-- **Categories**: Alerts, Medical, Legal, Logistics, and General
-- **Dark Mode**: Battery-saving dark theme by default
-- **Offline Caching**: View posts even without internet connection
-- **Lightweight**: Optimized for low data usage and fast performance
+- **Emergency Coordination**: Real-time updates for protest coordination
+- **Categories**: Emergency, Location, Medical, Legal Aid, Resources, Updates
+- **Dark Mode**: Battery-saving dark theme for extended use
+- **Offline Capability**: Works without internet connection
+- **Hyper-Efficient**: Minimal data usage and fast loading
+- **Location-Based**: Quick location sharing for coordination
+- **Emergency Contacts**: Built-in contact information sharing
 
 ## Tech Stack
 
@@ -75,12 +77,13 @@ lib/
     └── category_filter.dart # Category filtering
 ```
 
-## Cost Optimization
+## Efficiency Optimization
 
-- **Firestore Reads**: Limited to 50 posts, batched operations
-- **File Uploads**: Restricted to 200KB max
-- **Caching**: Aggressive local caching for offline use
-- **Dark Mode**: Reduces battery usage
+- **Firestore Reads**: Limited to 30 posts for faster loading
+- **Minimal Data**: Text-only posts, no heavy media
+- **Offline-First**: Aggressive local caching for unreliable connectivity
+- **Dark Mode**: Reduces battery usage during extended use
+- **Quick Access**: Streamlined UI for emergency situations
 
 ## Development
 

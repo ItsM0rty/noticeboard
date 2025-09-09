@@ -12,13 +12,14 @@ class FirestoreService extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
-  // Categories for the noticeboard
+  // Categories for protest coordination
   static const List<String> categories = [
-    'Alerts',
+    'Emergency',
+    'Location',
     'Medical',
-    'Legal',
-    'Logistics',
-    'General',
+    'Legal Aid',
+    'Resources',
+    'Updates',
   ];
 
   Future<void> fetchPosts() async {
@@ -30,7 +31,7 @@ class FirestoreService extends ChangeNotifier {
       final QuerySnapshot snapshot = await _firestore
           .collection('posts')
           .orderBy('createdAt', descending: true)
-          .limit(50) // Limit to reduce costs
+          .limit(30) // Reduced limit for faster loading during protests
           .get();
 
       _posts = snapshot.docs

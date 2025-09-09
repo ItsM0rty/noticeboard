@@ -6,6 +6,8 @@ class Post {
   final String category;
   final DateTime createdAt;
   final bool isUrgent;
+  final String? location; // For location-based alerts
+  final String? contactInfo; // Emergency contact info
   final List<String> tags;
   final String? imageUrl;
 
@@ -17,6 +19,8 @@ class Post {
     required this.category,
     required this.createdAt,
     this.isUrgent = false,
+    this.location,
+    this.contactInfo,
     this.tags = const [],
     this.imageUrl,
   });
@@ -27,9 +31,11 @@ class Post {
       title: data['title'] ?? '',
       content: data['content'] ?? '',
       author: data['author'] ?? '',
-      category: data['category'] ?? 'General',
+      category: data['category'] ?? 'Updates',
       createdAt: DateTime.fromMillisecondsSinceEpoch(data['createdAt'] ?? 0),
       isUrgent: data['isUrgent'] ?? false,
+      location: data['location'],
+      contactInfo: data['contactInfo'],
       tags: List<String>.from(data['tags'] ?? []),
       imageUrl: data['imageUrl'],
     );
@@ -43,6 +49,8 @@ class Post {
       'category': category,
       'createdAt': createdAt.millisecondsSinceEpoch,
       'isUrgent': isUrgent,
+      'location': location,
+      'contactInfo': contactInfo,
       'tags': tags,
       'imageUrl': imageUrl,
     };
@@ -56,6 +64,8 @@ class Post {
     String? category,
     DateTime? createdAt,
     bool? isUrgent,
+    String? location,
+    String? contactInfo,
     List<String>? tags,
     String? imageUrl,
   }) {
@@ -67,6 +77,8 @@ class Post {
       category: category ?? this.category,
       createdAt: createdAt ?? this.createdAt,
       isUrgent: isUrgent ?? this.isUrgent,
+      location: location ?? this.location,
+      contactInfo: contactInfo ?? this.contactInfo,
       tags: tags ?? this.tags,
       imageUrl: imageUrl ?? this.imageUrl,
     );

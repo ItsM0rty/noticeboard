@@ -15,8 +15,10 @@ class _AddPostScreenState extends State<AddPostScreen> {
   final _titleController = TextEditingController();
   final _contentController = TextEditingController();
   final _authorController = TextEditingController();
+  final _locationController = TextEditingController();
+  final _contactController = TextEditingController();
   
-  String _selectedCategory = 'General';
+  String _selectedCategory = 'Updates';
   bool _isUrgent = false;
   bool _isSubmitting = false;
 
@@ -25,6 +27,8 @@ class _AddPostScreenState extends State<AddPostScreen> {
     _titleController.dispose();
     _contentController.dispose();
     _authorController.dispose();
+    _locationController.dispose();
+    _contactController.dispose();
     super.dispose();
   }
 
@@ -44,6 +48,8 @@ class _AddPostScreenState extends State<AddPostScreen> {
         category: _selectedCategory,
         createdAt: DateTime.now(),
         isUrgent: _isUrgent,
+        location: _locationController.text.trim().isEmpty ? null : _locationController.text.trim(),
+        contactInfo: _contactController.text.trim().isEmpty ? null : _contactController.text.trim(),
       );
 
       await context.read<FirestoreService>().addPost(post);
@@ -130,6 +136,30 @@ class _AddPostScreenState extends State<AddPostScreen> {
                     _selectedCategory = value!;
                   });
                 },
+              ),
+              const SizedBox(height: 16),
+              
+              // Location field (optional but important for protests)
+              TextFormField(
+                controller: _locationController,
+                decoration: const InputDecoration(
+                  labelText: 'Location (Optional)',
+                  hintText: 'e.g., Kathmandu Durbar Square, Tundikhel',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.location_on),
+                ),
+              ),
+              const SizedBox(height: 16),
+              
+              // Contact info field (optional)
+              TextFormField(
+                controller: _contactController,
+                decoration: const InputDecoration(
+                  labelText: 'Contact Info (Optional)',
+                  hintText: 'Phone number or emergency contact',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.phone),
+                ),
               ),
               const SizedBox(height: 16),
               
